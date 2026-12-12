@@ -10,19 +10,26 @@ const StartResponseSchema = z.object({ next: z.enum(['enroll', 'login']) })
 
 // Logs a QA user in through the real login form, signing with the role's stored passkey.
 // The page ends on /home with a live session in its context.
-export async function loginWithPasskey(page: Page, role: Role, phone: string): Promise<HomePage> {
-  return withPasskeyLock(role, async () => {
-    const credential = await loadPasskey(role)
-    const authenticator = await VirtualAuthenticator.attach(page)
-    await authenticator.addCredential(credential)
+export function loginWithPasskey(page: Page, role: Role, phone: string): Promise<HomePage> {
+  return withPasskeyLock(role, () => loginWithPasskeyLocked(page, role, phone))
+}
 
-    const loginPage = await new LoginPage(page).open()
-    const home = await loginPage.loginWithPasskey(phone)
+// The same login for a caller that already holds the role's passkey lock.
+export async function loginWithPasskeyLocked(
+  page: Page,
+  role: Role,
+  phone: string
+): Promise<HomePage> {
+  const credential = await loadPasskey(role)
+  const authenticator = await VirtualAuthenticator.attach(page)
+  await authenticator.addCredential(credential)
 
-    // Keep the signCount the server last saw.
-    await savePasskey(role, await authenticator.credential(credential.credentialId))
-    return home
-  })
+  const loginPage = await new LoginPage(page).open()
+  const home = await loginPage.loginWithPasskey(phone)
+
+  // Keep the signCount the server last saw.
+  await savePasskey(role, await authenticator.credential(credential.credentialId))
+  return home
 }
 
 // First login of a freshly provisioned QA user: /web/auth/start answers `enroll`, the app

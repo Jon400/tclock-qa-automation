@@ -5,7 +5,7 @@ import { expect, test, testCase } from '../../fixtures'
 
 test(
   'logout ends the session in the browser and on the server',
-  testCase('AUTH-UI-003', '@smoke'),
+  testCase('AUTH-UI-003', '@smoke', '@serial'),
   async ({ freshOperatorPage }) => {
     const home = await new HomePage(freshOperatorPage).open()
 
