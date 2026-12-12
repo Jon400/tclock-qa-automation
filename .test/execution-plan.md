@@ -27,7 +27,7 @@ The driver runs `setup` once as its own step, then every profile with `--no-deps
 |---|---|---|
 | `@<area>` | The case's area. Derived from the case ID by `testCase()` | framework |
 | `@smoke` | Part of the smoke profile: few, fast, P1, read-only where possible | test-planner (in the plan), test-developer |
-| `@serial` | Changes company-wide state; never runs in parallel with anything | test-planner |
+| `@serial` | Changes company-wide state, or logs a QA user in on its own (`freshOperatorPage`); never runs in parallel with anything | test-planner |
 | `@quarantine` | Excluded from exit criteria and regression; needs an entry in `quarantine.md` | owner |
 
 ## Parallelism

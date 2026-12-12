@@ -36,5 +36,5 @@ transition (logged in → logged out). Exploration notes: `.doc/sut/auth.md`.
 
 - The backend may enforce the passkey signature counter. The framework saves the counter
   after every login and serialises logins per role; the spike confirms whether it matters.
-- AUTH-UI-003 must not use the shared operator session: logging out would end it for every
-  other test in the run. It logs in on its own (`freshOperatorPage`).
+- AUTH-UI-003 logs in on its own (`freshOperatorPage`). TClock keeps one session per user, so
+  that login already ends the shared operator session: the case is `@serial`.

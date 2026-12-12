@@ -20,11 +20,14 @@ Last updated: 2026-10-16
 
 - No data is created. The cases use the two long-lived QA users and their sessions from
   the setup project (`.auth/operator.json`, `.auth/employee.json`).
-- AUTH-UI-003 logs in on its own and logs that session out; the shared sessions stay valid.
+- AUTH-UI-003 logs in on its own and logs that session out. TClock keeps one session per
+  user, so its login ends the shared operator session; the next test's role fixture renews it.
 
 ## Serial groups
 
-None. Logins of the same role are serialised by the passkey lock, not by `@serial`.
+- AUTH-UI-003 (`@serial`): its login ends the shared operator session, so it never runs in
+  parallel with another operator case. Renewals of the shared session are serialised by the
+  passkey lock.
 
 ## Area exit criteria
 

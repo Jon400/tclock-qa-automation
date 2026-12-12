@@ -91,7 +91,9 @@ Each box is a stage of `tools/dev-loop`. Between boxes the driver checks the han
 ## Auth
 TClock: phone + passkey, cookie session. The framework enrolls the QA users once with a CDP
 virtual authenticator (`tools/auth/enroll.ts`), logs each role in once per run (`setup`
-project), and shares the storage state between the role's page and API context. See the
+project), and shares the storage state between the role's page and API context. TClock keeps
+one session per user, so every role fixture checks that session first and logs in again on a
+401 (`src/auth/session-state.ts`). See the
 `passkey-auth` skill and `.doc/sut/auth.md`.
 
 Repository: the hooks enforce per-role write paths through `AGENT_ROLE`; the driver re-checks

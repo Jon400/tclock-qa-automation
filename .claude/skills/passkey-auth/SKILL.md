@@ -18,7 +18,8 @@ at most (`X-Web-Session-*` headers).
 | `src/auth/passkey-store.ts` | Reads and writes `.auth/passkey.<role>.json` (zod-validated), with a per-role lock |
 | `src/auth/passkey-login.ts` | `loginWithPasskey(page, role, phone)`: imports the credential, submits the login form, saves the credential back |
 | `tests/setup/auth.setup.ts` | The `setup` project: logs every role in once per run and saves `.auth/<role>.json` (storage state) |
-| `tests/fixtures.ts` | `operatorPage`, `employeePage`, `*Api` reuse that storage state; `freshOperatorPage` logs in on its own |
+| `src/auth/session-state.ts` | `liveStorageState(role, …)`: checks the saved session, and logs in again under the passkey lock only on a 401 |
+| `tests/fixtures.ts` | `operatorPage`, `employeePage`, `*Api` reuse that storage state once it is live; `freshOperatorPage` logs in on its own (`@serial` only) |
 | `tools/auth/enroll.ts` | Owner-only: `npm run auth:enroll -- --role operator` enrolls a newly provisioned QA user |
 
 ## Rules

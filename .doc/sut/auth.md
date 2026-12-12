@@ -40,6 +40,10 @@ the live API runs will confirm them.
 - Repeated logins with the stored credential work: on 2026-10-16 the setup project logged the
   operator in, and `AUTH-UI-001` passed in four separate runs. The framework saves the
   credential after every login, so its signature counter stays in step with the server.
+- One session per user: a new login ends the user's previous session, even without a logout
+  (confirmed 2026-12-12: after a second operator login, the setup project's cookies got 401
+  on `/web/auth/session`). The role fixtures check the saved session at the start of every
+  test and log in again only on a 401.
 
 ## Open questions
 - Does the server enforce the signature counter? Saving it after every login makes this
